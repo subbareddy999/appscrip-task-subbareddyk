@@ -1,141 +1,111 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
-  min-height: 100vh;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+.titleArea {
+  text-align: center;
+  padding: 40px 0;
+}
+.titleArea h1 {
+  font-size: 2.5rem;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+.titleArea h2 {
+  font-size: 1.1rem;
+  font-weight: 400;
+  max-width: 600px;
+  margin: 0 auto;
+  color: #333;
 }
 
-.main {
+.filterBar {
   display: flex;
-  min-height: 100vh;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
   justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
-}
-
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
-  display: flex;
-  justify-content: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 20px;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.filterControls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.filterToggle {
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
+.mobileFilterButton {
+  display: none; /* Hide on desktop */
+}
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+.sortDropdown {
+  border: none;
+  background: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 5px;
+}
+
+/* --- Product Grid --- */
+/* This is the 4-column grid (image_413bcf.jpg) */
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* This is the 3-column grid when filter is open (image_4138cd.jpg) */
+.gridWithFilter {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* --- Responsive Media Queries --- */
+
+/* Tablet View */
+@media (max-width: 1024px) {
+  .productGrid,
+  .gridWithFilter {
+    /* Go to 3 columns on tablet */
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
+/* Mobile View (matches image_413c50.jpg) */
+@media (max-width: 768px) {
+  .titleArea h1 {
+    font-size: 1.8rem;
+  }
+  .titleArea h2 {
+    font-size: 0.9rem;
   }
 
-  .intro {
-    gap: 16px;
+  /* Adjust filter bar for mobile */
+  .filterBar {
+    border-top: 1px solid #e5e5e5;
+    padding-top: 20px;
+    margin-top: 20px;
+  }
+  .filterControls span,
+  .filterControls .filterToggle {
+    display: none; /* Hide desktop text/button */
+  }
+  .mobileFilterButton {
+    display: block; /* Show mobile button */
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .sortDropdown {
+    font-size: 0.8rem;
   }
 
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
-
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  /* Go to 2 columns on mobile */
+  .productGrid,
+  .gridWithFilter {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
 }

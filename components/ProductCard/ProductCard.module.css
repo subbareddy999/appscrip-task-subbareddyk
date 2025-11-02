@@ -1,0 +1,60 @@
+.card {
+  background: #fff;
+}
+
+.imageContainer {
+  position: relative;
+  width: 100%;
+  height: 350px; /* Give images a fixed height */
+  background: #f9f9f9;
+}
+
+/* This is a trick to make Next/Image work in a container */
+.imageContainer > span {
+  height: 100% !important;
+  width: 100% !important;
+}
+
+.imageContainer img {
+  object-fit: contain; /* 'contain' fits the product inside */
+  padding: 20px;
+}
+
+.outOfStock {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #fff;
+  color: #a7a7a7;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.info {
+  padding: 15px 10px;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  /* Truncate long titles */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 10px;
+}
+
+.subtext {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.wishlistButton {
+  font-size: 1.2rem;
+}

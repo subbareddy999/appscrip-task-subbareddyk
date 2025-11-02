@@ -1,0 +1,97 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e5e5;
+  background: #fff;
+  position: relative;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.nav {
+  display: flex;
+  gap: 30px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.nav a {
+  text-transform: uppercase;
+}
+
+.utility {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.iconButton {
+  font-size: 1.2rem;
+}
+
+.currencySelector {
+  border: none;
+  font-size: 0.9rem;
+  background: none;
+}
+
+.hamburger {
+  display: none; /* Hidden on desktop */
+  font-size: 1.5rem;
+}
+
+/* --- Mobile View (matches image_413c50.jpg) --- */
+@media (max-width: 768px) {
+  .header {
+    padding: 15px;
+  }
+
+  /* Hide desktop nav, show hamburger */
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background: #fff;
+    border-bottom: 1px solid #e5e5e5;
+    z-index: 10;
+  }
+
+  .nav.navOpen {
+    display: flex; /* Show when toggled */
+  }
+
+  .nav a {
+    padding: 15px 20px;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  /* Center the logo on mobile */
+  .logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.8rem;
+  }
+
+  /* Utility icons shift to the right */
+  .utility {
+    margin-left: auto;
+    gap: 15px;
+  }
+
+  .hideOnMobile {
+    display: none;
+  }
+}
